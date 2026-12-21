@@ -1,0 +1,42 @@
+name: 人事発令の確認・更新
+
+on:
+  schedule:
+    # 毎週月曜 09:00 JST（= 00:00 UTC）
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-appointments
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 依存パッケージのインストール
+        run: pip install pypdf
+
+      - name: 新しい人事発令の確認・取込
+        run: python3 scripts/update_appointments.py
+
+      - name: 変更があればコミットしてpush
+        run: |
+          if git diff --quiet -- data/appointments.json; then
+            echo "新規取込なし。コミットしません。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/appointments.json
+          git commit -m "人事発令を自動取込（$(TZ=Asia/Tokyo date +%Y-%m-%d)）"
+          git push
