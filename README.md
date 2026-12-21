@@ -14,3 +14,13 @@
 - `index.html` / `style.css` / `app.js` — 静的サイト本体（ブラウザ内検索）
 - `data/appointments.json` — 発令データ（辞書圧縮形式）
 - `data/org.json` — 組織ツリー（統合作戦司令部・各幕僚監部は班・室まで）
+
+## 自動更新
+
+- 毎週月曜 09:00（JST）に GitHub Actions（`.github/workflows/update.yml`）が
+  防衛省人事発令ページを確認し、未収録の発令PDFを
+  `scripts/update_appointments.py` で抽出して `data/appointments.json` に追記します。
+- 手動実行：サイトの「人事発令の確認・更新」ボタン、またはリポジトリの
+  Actions タブ →「人事発令の確認・更新」→「Run workflow」。
+- 抽出に自信が持てないPDF（氏名の文字化け等）は取り込まず、実行ログ／サマリに
+  「スキップ（要手動確認）」として残します。既存レコードは変更しません。

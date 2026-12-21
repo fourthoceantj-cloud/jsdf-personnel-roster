@@ -115,7 +115,8 @@ function render(){
 async function init(){
   [AP,ORG]=await Promise.all([fetch("data/appointments.json").then(r=>r.json()),fetch("data/org.json").then(r=>r.json())]);
   rows=AP.rows.map(R);
-  $("meta").textContent=`収録 ${AP.meta.total.toLocaleString()}件 ／ ${AP.meta.persons.toLocaleString()}名 ／ 発令PDF ${AP.meta.documents}文書 ／ ${AP.meta.earliest}〜${AP.meta.latest}付`;
+  $("meta").textContent=`収録 ${AP.meta.total.toLocaleString()}件 ／ ${AP.meta.persons.toLocaleString()}名 ／ 発令PDF ${AP.meta.documents}文書 ／ ${AP.meta.earliest}〜${AP.meta.latest}付`+(AP.meta.updatedAt?` ／ 最終更新 ${AP.meta.updatedAt}`:"");
+  const rg=$("range"); if(rg)rg.textContent=`${AP.meta.earliest}〜${AP.meta.latest}付`;
   for(const b of AP.dict.branch)$("branch").insertAdjacentHTML("beforeend",`<option>${esc(b)}</option>`);
   for(const c of AP.dict.category)$("category").insertAdjacentHTML("beforeend",`<option>${esc(c)}</option>`);
   document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;detail=null;shown=100;

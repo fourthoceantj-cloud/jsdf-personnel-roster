@@ -12,6 +12,10 @@
   <div class="eyebrow">MINISTRY OF DEFENSE / JSDF — UNOFFICIAL</div>
   <h1>防衛省・自衛隊 人事名簿</h1>
   <p class="sub" id="meta">読み込み中…</p>
+  <p class="update-row">
+    <a class="update-btn" href="https://github.com/fourthoceantj-cloud/jsdf-personnel-roster/actions/workflows/update.yml" target="_blank" rel="noopener">人事発令の確認・更新</a>
+    <span class="update-note">毎週月曜 09:00（JST）に自動取込します。ボタン先のGitHub Actions画面で「Run workflow」を押すと手動でも実行できます。</span>
+  </p>
   <p class="note">本サイトは非公式です。出典は<a href="https://www.mod.go.jp/j/press/jinji/index.html" target="_blank" rel="noopener">防衛省 人事発令ページ</a>で公開された発令PDFです。各発令から原文PDFへリンクしています。現在の就任者は収録範囲内の最新就任発令から判定しており、空席を意味しない場合があります。</p>
 </header>
 <nav id="tabs">
@@ -29,7 +33,7 @@
 </section>
 <main id="main"><p class="loading">データを読み込んでいます…</p></main>
 <footer>
-  <p>出典：防衛省「人事発令」<a href="https://www.mod.go.jp/j/press/jinji/index.html" target="_blank" rel="noopener">https://www.mod.go.jp/j/press/jinji/index.html</a> ／ 収録範囲：2023年7月1日〜2026年12月18日付 ／ 本サイトは防衛省・自衛隊の公式サイトではありません。</p>
+  <p>出典：防衛省「人事発令」<a href="https://www.mod.go.jp/j/press/jinji/index.html" target="_blank" rel="noopener">https://www.mod.go.jp/j/press/jinji/index.html</a> ／ 収録範囲：<span id="range">2023年7月1日〜2026年12月18日付</span> ／ 本サイトは防衛省・自衛隊の公式サイトではありません。</p>
 </footer>
 <script src="app.js"></script>
 </body>
