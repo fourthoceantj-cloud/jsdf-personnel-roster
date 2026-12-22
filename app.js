@@ -1,5 +1,5 @@
 "use strict";
-let AP=null, ORG=null, tab="appointments", shown=100, detail=null;
+let AP=null, ORG=null, tab="org", shown=100, detail=null;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 // row: [date,name,rankIdx,branchIdx,catIdx,kindIdx,positionKey,newPosition,previous,sourceIdx,rankGroupIdx]
