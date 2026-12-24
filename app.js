@@ -25,10 +25,16 @@ function bindLinks(){
   document.querySelectorAll("[data-person]").forEach(e=>e.onclick=()=>{detail={type:"person",key:e.dataset.person};render()});
   document.querySelectorAll("[data-position]").forEach(e=>e.onclick=()=>{detail={type:"position",key:e.dataset.position};render()});
 }
+function updateBlock(){
+  return `<div class="update-row">
+    <a class="update-btn" href="https://github.com/fourthoceantj-cloud/jsdf-personnel-roster/actions/workflows/update.yml" target="_blank" rel="noopener">人事発令の確認・更新（管理者用）</a>
+    <span class="update-note">毎週月曜 09:00（JST）に自動取込します。手動実行できるのはリポジトリ管理者のみです。</span>
+  </div>`;
+}
 function renderAppointments(){
   const list=filtered();
   $("main").innerHTML=`<p class="count">${list.length.toLocaleString()}件（新しい順）</p><div class="grid">${list.slice(0,shown).map(card).join("")}</div>`+
-    (list.length>shown?`<button class="more" id="more">さらに表示</button>`:"");
+    (list.length>shown?`<button class="more" id="more">さらに表示</button>`:"")+updateBlock();
   const m=$("more"); if(m)m.onclick=()=>{shown+=200;render()};
   bindLinks();
 }
