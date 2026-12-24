@@ -105,8 +105,9 @@ function renderOrg(){
       ${kids.length?`<ul ${open?"":'style="display:none"'}>${kids.map(k=>renderNode(k,depth+1)).join("")}</ul>`:""}</li>`;
   };
   const roots=children.get("")||[];
-  $("main").innerHTML=`<p class="count">組織ツリー ${nodes.length}組織（統合作戦司令部・各幕僚監部は班・室まで。各組織の長は収録範囲内の最新就任発令から照合、照合できない場合は「未収録」）</p>
-  <p class="note">${esc(ORG.asOf||"")}</p><div class="tree"><ul style="border:0;padding-left:0">${roots.map(n=>renderNode(n,0)).join("")}</ul></div>`;
+  $("main").innerHTML=`<div class="tree"><ul style="border:0;padding-left:0">${roots.map(n=>renderNode(n,0)).join("")}</ul></div>
+  <p class="count">組織ツリー ${nodes.length}組織（統合作戦司令部・各幕僚監部は班・室まで。各組織の長は収録範囲内の最新就任発令から照合、照合できない場合は「未収録」）</p>
+  <p class="note">${esc(ORG.asOf||"")}</p>`;
   document.querySelectorAll(".toggle").forEach(e=>e.onclick=()=>{const ul=e.parentElement.querySelector(":scope > ul");if(ul){const h=ul.style.display==="none";ul.style.display=h?"":"none";e.textContent=h?"▾":"▸"}});
   bindLinks();
 }
