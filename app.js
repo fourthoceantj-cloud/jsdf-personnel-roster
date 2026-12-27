@@ -98,17 +98,19 @@ function renderOrg(){
   const renderNode=(n,depth)=>{
     if((kws.length||br)&&!visible.has(n.key))return "";
     const kids=(children.get(n.key)||[]);
-    const open=depth<2||kws.length>0;
+    const open=true;
     const holder=n.holder?` <span class="holder">— ${esc(n.commanderTitle||"長")}：<b data-person="${esc(n.holder.name)}">${esc(n.holder.name)}</b>（${esc(n.holder.rank)}、${esc(n.holder.sinceDate)}付）${n.holder.departed?' <span class="departed">※その後退職発令あり</span>':""}</span>`
       :(n.commanderTitle?` <span class="holder">— ${esc(n.commanderTitle)}：未収録</span>`:"");
     return `<li>${kids.length?`<span class="toggle">${open?"▾":"▸"}</span>`:'<span class="toggle">・</span>'}<b>${esc(n.name)}</b>${holder}
       ${kids.length?`<ul ${open?"":'style="display:none"'}>${kids.map(k=>renderNode(k,depth+1)).join("")}</ul>`:""}</li>`;
   };
   const roots=children.get("")||[];
-  $("main").innerHTML=`<div class="tree"><ul style="border:0;padding-left:0">${roots.map(n=>renderNode(n,0)).join("")}</ul></div>
-  <p class="count">組織ツリー ${nodes.length}組織（統合作戦司令部・各幕僚監部は班・室まで。各組織の長は収録範囲内の最新就任発令から照合、照合できない場合は「未収録」）</p>
+  $("main").innerHTML=`<p class="count"><button id="expandAll" type="button">全て展開</button> <button id="collapseAll" type="button">全て折りたたむ</button></p><div class="tree"><ul style="border:0;padding-left:0">${roots.map(n=>renderNode(n,0)).join("")}</ul></div>
+  <p class="count">組織ツリー ${nodes.length}組織（統合作戦司令部・各幕僚監部は班・室まで、水上艦隊・潜水艦隊は所属艦艇まで。各組織の長は収録範囲内の最新就任発令から照合、照合できない場合は「未収録」）</p>
   <p class="note">${esc(ORG.asOf||"")}</p>`;
   document.querySelectorAll(".toggle").forEach(e=>e.onclick=()=>{const ul=e.parentElement.querySelector(":scope > ul");if(ul){const h=ul.style.display==="none";ul.style.display=h?"":"none";e.textContent=h?"▾":"▸"}});
+  const setAll=open=>{document.querySelectorAll(".tree li > ul").forEach(ul=>ul.style.display=open?"":"none");document.querySelectorAll(".tree .toggle").forEach(e=>{if(e.parentElement.querySelector(":scope > ul"))e.textContent=open?"▾":"▸"})};
+  $("expandAll").onclick=()=>setAll(true);$("collapseAll").onclick=()=>setAll(false);
   bindLinks();
 }
 function render(){
