@@ -98,7 +98,7 @@ function renderOrg(){
   const renderNode=(n,depth)=>{
     if((kws.length||br)&&!visible.has(n.key))return "";
     const kids=(children.get(n.key)||[]);
-    const open=depth<2||kws.length>0;
+    const open=depth<1||kws.length>0;
     const holder=n.holder?` <span class="holder">— ${esc(n.commanderTitle||"長")}：<b data-person="${esc(n.holder.name)}">${esc(n.holder.name)}</b>（${esc(n.holder.rank)}、${esc(n.holder.sinceDate)}付）${n.holder.departed?' <span class="departed">※その後退職発令あり</span>':""}</span>`
       :(n.commanderTitle?` <span class="holder">— ${esc(n.commanderTitle)}：未収録</span>`:"");
     return `<li>${kids.length?`<span class="toggle">${open?"▾":"▸"}</span>`:'<span class="toggle">・</span>'}<b>${esc(n.name)}</b>${holder}
