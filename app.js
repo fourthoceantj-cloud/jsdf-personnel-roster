@@ -28,7 +28,6 @@ function bindLinks(){
 function updateBlock(){
   return `<div class="update-row">
     <a class="update-btn" href="https://github.com/fourthoceantj-cloud/jsdf-personnel-roster/actions/workflows/update.yml" target="_blank" rel="noopener">人事発令の確認・更新（管理者用）</a>
-    <span class="update-note">毎週月曜 09:00（JST）に自動取込します。手動実行できるのはリポジトリ管理者のみです。</span>
   </div>`;
 }
 function renderAppointments(){
@@ -42,7 +41,7 @@ function renderPersons(){
   const list=filtered(),map=new Map();
   for(const r of list){if(!map.has(r.name))map.set(r.name,{name:r.name,latest:r,count:0});map.get(r.name).count++}
   const persons=[...map.values()].sort((a,b)=>b.latest.date.localeCompare(a.latest.date));
-  $("main").innerHTML=`<p class="count">${persons.length.toLocaleString()}名</p><div class="grid">${persons.slice(0,shown).map(p=>card(p.latest).replace("</article>",`<div class="detail">収録発令 ${p.count}件（氏名クリックで経歴）</div></article>`)).join("")}</div>`+
+  $("main").innerHTML=`<p class="count">${persons.length.toLocaleString()}名</p><div class="grid">${persons.slice(0,shown).map(p=>card(p.latest).replace("</article>",`<div class="detail">収録発令 ${p.count}件</div></article>`)).join("")}</div>`+
     (persons.length>shown?`<button class="more" id="more">さらに表示</button>`:"");
   const m=$("more"); if(m)m.onclick=()=>{shown+=200;render()};
   bindLinks();
@@ -61,10 +60,10 @@ function positionSummaries(list){
 }
 function renderPositions(){
   const list=filtered(),sums=positionSummaries(list);
-  $("main").innerHTML=`<p class="count">${sums.length.toLocaleString()}役職（現在の就任者は収録範囲内の最新就任発令から判定）</p><div class="grid">${sums.slice(0,shown).map(s=>`
+  $("main").innerHTML=`<p class="count">${sums.length.toLocaleString()}役職</p><div class="grid">${sums.slice(0,shown).map(s=>`
     <article class="card"><div class="pos"><span class="badge">${esc(s.branch)}</span> 歴代発令 ${s.count}件</div>
     <div class="name poslink" data-position="${esc(s.pos)}" style="font-size:16px">${esc(s.pos)}</div>
-    <div class="detail">${s.holder?`現在の就任者：<b class="poslink" data-person="${esc(s.holder.name)}">${esc(s.holder.name)}</b>（${esc(s.holder.rank)}、${esc(s.holder.date)}付）${s.departed?' <span class="departed">※その後退職発令あり</span>':""}`:"就任者は未収録（空席とは限りません）"}</div></article>`).join("")}</div>`+
+    <div class="detail">${s.holder?`現在の就任者：<b class="poslink" data-person="${esc(s.holder.name)}">${esc(s.holder.name)}</b>（${esc(s.holder.rank)}、${esc(s.holder.date)}付）${s.departed?' <span class="departed">※その後退職発令あり</span>':""}`:"未収録"}</div></article>`).join("")}</div>`+
     (sums.length>shown?`<button class="more" id="more">さらに表示</button>`:"");
   const m=$("more"); if(m)m.onclick=()=>{shown+=200;render()};
   bindLinks();
@@ -81,7 +80,7 @@ function renderPosition(pos){
   const list=rows.filter(r=>r.pos===pos);
   const sums=positionSummaries(list),s=sums[0];
   $("main").innerHTML=`<button class="more" id="back">← 一覧に戻る</button><h2>${esc(pos)}</h2>
-  <p class="count">${s&&s.holder?`現在の就任者：${esc(s.holder.name)}（${esc(s.holder.rank)}、${esc(s.holder.date)}付）${s.departed?" ※その後退職発令あり":""}`:"就任者は未収録（空席とは限りません）"} ／ 発令履歴 ${list.length}件（新しい順）</p>
+  <p class="count">${s&&s.holder?`現在の就任者：${esc(s.holder.name)}（${esc(s.holder.rank)}、${esc(s.holder.date)}付）${s.departed?" ※その後退職発令あり":""}`:"未収録"} ／ 発令履歴 ${list.length}件（新しい順）</p>
   <div class="grid">${list.map(card).join("")}</div>`;
   $("back").onclick=()=>{detail=null;render()}; bindLinks();
 }
@@ -106,8 +105,7 @@ function renderOrg(){
   };
   const roots=children.get("")||[];
   $("main").innerHTML=`<p class="count"><button id="expandAll" type="button">全て展開</button> <button id="collapseAll" type="button">全て折りたたむ</button></p><div class="tree"><ul style="border:0;padding-left:0">${roots.map(n=>renderNode(n,0)).join("")}</ul></div>
-  <p class="count">組織ツリー ${nodes.length}組織（統合作戦司令部・各幕僚監部は班・室まで、水上艦隊・潜水艦隊は所属艦艇まで。各組織の長は収録範囲内の最新就任発令から照合、照合できない場合は「未収録」）</p>
-  <p class="note">${esc(ORG.asOf||"")}</p>`;
+  <p class="count">${nodes.length.toLocaleString()}組織</p>`;
   document.querySelectorAll(".toggle").forEach(e=>e.onclick=()=>{const ul=e.parentElement.querySelector(":scope > ul");if(ul){const h=ul.style.display==="none";ul.style.display=h?"":"none";e.textContent=h?"▾":"▸"}});
   const setAll=open=>{document.querySelectorAll(".tree li > ul").forEach(ul=>ul.style.display=open?"":"none");document.querySelectorAll(".tree .toggle").forEach(e=>{if(e.parentElement.querySelector(":scope > ul"))e.textContent=open?"▾":"▸"})};
   $("expandAll").onclick=()=>setAll(true);$("collapseAll").onclick=()=>setAll(false);
